@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@drawable/bg_lomba_dialog">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="12dp"
+            android:background="@drawable/bg_lomba_success_circle"
+            android:src="@drawable/ic_lomba_check"
+            android:contentDescription="@null" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:text="Pendaftaran telah\nberhasil! 🎉"
+            android:textColor="@color/home_red"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/outfit_bold"
+            android:includeFontPadding="false" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="14dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:background="@drawable/bg_lomba_dialog_message">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Saatnya siap-siap turun ke lapangan!"
+            android:textColor="@color/home_ink"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/outfit_semibold"
+            android:includeFontPadding="false" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:text="Terima kasih telah bergabung"
+            android:textColor="@color/home_ink"
+            android:textSize="13sp"
+            android:fontFamily="@font/outfit_regular"
+            android:includeFontPadding="false" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/dialog_close"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:layout_gravity="end"
+        android:layout_marginTop="14dp"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:background="@drawable/bg_lomba_dialog_close"
+        android:text="Tutup"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/outfit_semibold"
+        android:includeFontPadding="false" />
+</LinearLayout>

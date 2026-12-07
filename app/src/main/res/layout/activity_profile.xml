@@ -1,0 +1,594 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/profile_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/home_white">
+
+    <!-- Top App Header -->
+    <LinearLayout
+        android:id="@+id/profile_header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingTop="18dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="14dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:layout_width="74dp"
+            android:layout_height="42dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/hut_ri_81" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Widget.IntentApp.HomeText"
+                android:text="@string/home_edition"
+                android:textAppearance="@style/TextAppearance.IntentApp.Caption"
+                android:textColor="@color/home_muted" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/outfit_bold"
+                android:text="@string/home_brand"
+                android:textColor="@color/home_red"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/profile_notifications"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="13dp"
+            android:src="@drawable/ic_home_bell"
+            app:tint="@color/home_red" />
+    </LinearLayout>
+
+    <!-- Main Content Area -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/profile_scroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_lomba_content"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@id/profile_bottom_nav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/profile_header">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="28dp">
+
+            <!-- Card 1: User Summary Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/home_white"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:id="@+id/layout_profile_avatar"
+                            android:layout_width="72dp"
+                            android:layout_height="72dp"
+                            android:background="@drawable/bg_avatar_circle">
+
+                            <TextView
+                                android:id="@+id/text_avatar_initial"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:fontFamily="@font/outfit_bold"
+                                android:gravity="center"
+                                android:includeFontPadding="false"
+                                android:text="H"
+                                android:textColor="@color/home_white"
+                                android:textSize="32sp" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/text_profile_name"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/outfit_bold"
+                                android:text="Hadi Setiawan"
+                                android:textColor="@color/home_red"
+                                android:textSize="18sp" />
+
+                            <TextView
+                                android:id="@+id/text_profile_role"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:background="@drawable/bg_profile_role_badge"
+                                android:fontFamily="@font/outfit_semibold"
+                                android:paddingStart="14dp"
+                                android:paddingTop="3dp"
+                                android:paddingEnd="14dp"
+                                android:paddingBottom="3dp"
+                                android:text="Warga"
+                                android:textColor="#B27B00"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_edit_profile"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="16dp"
+                        android:backgroundTint="@color/home_red"
+                        android:fontFamily="@font/outfit_bold"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="Edit Profile"
+                        android:textAllCaps="false"
+                        android:textColor="@color/home_white"
+                        android:textSize="14sp"
+                        app:cornerRadius="100dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Card 2: Data Diri -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/home_white"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingTop="18dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="20dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:fontFamily="@font/outfit_bold"
+                        android:text="Data Diri"
+                        android:textColor="@color/home_red"
+                        android:textSize="22sp" />
+
+                    <!-- Field 1: Nama Lengkap -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/outfit_bold"
+                        android:text="Nama Lengkap Sesuai KTP"
+                        android:textColor="#1E2022"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/text_value_nama"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="12dp"
+                        android:background="@drawable/bg_profile_input_box"
+                        android:fontFamily="@font/outfit_regular"
+                        android:paddingStart="14dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="10dp"
+                        android:text="Hadi Setiawan"
+                        android:textColor="#2D3142"
+                        android:textSize="13sp" />
+
+                    <!-- Field 2: Tempat Tanggal Lahir -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/outfit_bold"
+                        android:text="Tempat Tanggal Lahir"
+                        android:textColor="#1E2022"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/text_value_ttl"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="12dp"
+                        android:background="@drawable/bg_profile_input_box"
+                        android:fontFamily="@font/outfit_regular"
+                        android:paddingStart="14dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="10dp"
+                        android:text="Bandung, 18 Mei 1979"
+                        android:textColor="#2D3142"
+                        android:textSize="13sp" />
+
+                    <!-- Field 3: Alamat Sesuai KTP -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/outfit_bold"
+                        android:text="Alamat Sesuai KTP"
+                        android:textColor="#1E2022"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/text_value_alamat"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="12dp"
+                        android:background="@drawable/bg_profile_input_box"
+                        android:fontFamily="@font/outfit_regular"
+                        android:lineSpacingExtra="2dp"
+                        android:paddingStart="14dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="10dp"
+                        android:text="Jl. Cempaka Raya No. 18, RT 03/RW 05\nKel. Baciro, Kec. Gondokusuman, Kota Yogyakarta"
+                        android:textColor="#2D3142"
+                        android:textSize="13sp" />
+
+                    <!-- Field 4: Nomor WhatsApp / Telepon -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/outfit_bold"
+                        android:text="Nomor WhatsApp / Telepon"
+                        android:textColor="#1E2022"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/text_value_phone"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/bg_profile_input_box"
+                        android:fontFamily="@font/outfit_regular"
+                        android:paddingStart="14dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="10dp"
+                        android:text="08987654321"
+                        android:textColor="#2D3142"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Card 3: Kontak Ketua RT dan RW -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/home_white"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="14dp"
+                    android:paddingTop="18dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="18dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp"
+                        android:fontFamily="@font/outfit_bold"
+                        android:gravity="center"
+                        android:text="Kontak Ketua RT dan RW"
+                        android:textColor="@color/home_red"
+                        android:textSize="19sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <!-- Sub-card 1: Ketua RW -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_profile_contact_card"
+                            android:orientation="vertical"
+                            android:padding="10dp">
+
+                            <TextView
+                                android:id="@+id/text_rw_name"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/outfit_bold"
+                                android:maxLines="1"
+                                android:text="Kurniawan Nugroho"
+                                android:textColor="#1E2022"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/text_rw_title"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/outfit_regular"
+                                android:text="Ketua RW 05"
+                                android:textColor="#656B79"
+                                android:textSize="11sp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btn_contact_rw"
+                                android:layout_width="match_parent"
+                                android:layout_height="32dp"
+                                android:layout_marginTop="8dp"
+                                android:backgroundTint="@color/home_red"
+                                android:fontFamily="@font/outfit_bold"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:padding="0dp"
+                                android:text="Hubungi Via WhatsApp"
+                                android:textAllCaps="false"
+                                android:textColor="@color/home_white"
+                                android:textSize="9sp"
+                                app:cornerRadius="100dp" />
+                        </LinearLayout>
+
+                        <!-- Sub-card 2: Ketua RT -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_profile_contact_card"
+                            android:orientation="vertical"
+                            android:padding="10dp">
+
+                            <TextView
+                                android:id="@+id/text_rt_name"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/outfit_bold"
+                                android:maxLines="1"
+                                android:text="Bayu Mahendra"
+                                android:textColor="#1E2022"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/text_rt_title"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/outfit_regular"
+                                android:text="Ketua RT 03"
+                                android:textColor="#656B79"
+                                android:textSize="11sp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btn_contact_rt"
+                                android:layout_width="match_parent"
+                                android:layout_height="32dp"
+                                android:layout_marginTop="8dp"
+                                android:backgroundTint="@color/home_red"
+                                android:fontFamily="@font/outfit_bold"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:padding="0dp"
+                                android:text="Hubungi Via WhatsApp"
+                                android:textAllCaps="false"
+                                android:textColor="@color/home_white"
+                                android:textSize="9sp"
+                                app:cornerRadius="100dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Red Pill Button: Kelola Sandi -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_kelola_sandi"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="20dp"
+                android:backgroundTint="@color/home_red"
+                android:fontFamily="@font/outfit_bold"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Kelola Sandi"
+                android:textAllCaps="false"
+                android:textColor="@color/home_white"
+                android:textSize="15sp"
+                app:cornerRadius="100dp" />
+
+            <!-- Text Button: Logout -->
+            <TextView
+                android:id="@+id/btn_logout"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/outfit_bold"
+                android:gravity="center"
+                android:text="Logout"
+                android:textColor="@color/home_red"
+                android:textSize="15sp" />
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/profile_progress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:contentDescription="@string/profile_loading"
+                android:indeterminate="true"
+                android:visibility="gone"
+                app:indicatorColor="@color/home_red" />
+
+            <TextView
+                android:id="@+id/profile_status"
+                style="@style/Widget.IntentApp.HomeText"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:textColor="@color/login_error"
+                android:visibility="gone" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Bottom Navigation Bar -->
+    <LinearLayout
+        android:id="@+id/profile_bottom_nav"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_home_nav"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="4dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:id="@+id/nav_home"
+            style="@style/Widget.IntentApp.HomeNav">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_home_home"
+                app:tint="@color/home_muted" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_lomba"
+            style="@style/Widget.IntentApp.HomeNav">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_home_trophy"
+                app:tint="@color/home_muted" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_pendaftaran"
+            style="@style/Widget.IntentApp.HomeNav">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_home_participants"
+                app:tint="@color/home_muted" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_finance"
+            style="@style/Widget.IntentApp.HomeNav">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_home_wallet"
+                app:tint="@color/home_muted" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_history"
+            style="@style/Widget.IntentApp.HomeNav">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_home_history"
+                app:tint="@color/home_muted" />
+        </LinearLayout>
+
+        <!-- Active Akun / Profile Tab -->
+        <LinearLayout
+            android:id="@+id/nav_profile"
+            style="@style/Widget.IntentApp.HomeNav">
+
+            <FrameLayout
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:background="@drawable/bg_avatar_circle">
+
+                <TextView
+                    android:id="@+id/text_nav_initial"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:fontFamily="@font/outfit_bold"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:text="H"
+                    android:textColor="@color/home_white"
+                    android:textSize="12sp" />
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/outfit_semibold"
+                android:text="Akun"
+                android:textColor="@color/home_red"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

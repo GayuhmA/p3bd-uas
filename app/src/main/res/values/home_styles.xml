@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.IntentApp.Home" parent="Theme.IntentApp">
+        <item name="android:windowBackground">@color/home_white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="colorPrimary">@color/home_red</item>
+    </style>
+    <style name="Widget.IntentApp.HomeText" parent="Widget.AppCompat.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@color/home_ink</item>
+        <item name="android:textAppearance">@style/TextAppearance.IntentApp.Body</item>
+    </style>
+    <style name="Widget.IntentApp.HomeCard" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">@color/home_white</item>
+        <item name="cardCornerRadius">10dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+    <style name="Widget.IntentApp.HomeNav" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">64dp</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+    <style name="ShapeAppearance.IntentApp.Avatar" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+</resources>

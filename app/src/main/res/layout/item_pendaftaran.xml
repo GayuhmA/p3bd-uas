@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardBackgroundColor="@color/home_white"
+    app:cardCornerRadius="9dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/home_outline"
+    app:strokeWidth="1dp">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="16dp">
+        <TextView android:id="@+id/registration_name" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:textColor="#55253C" android:textSize="24sp" android:textStyle="bold" android:fontFamily="@font/outfit_bold"
+            android:includeFontPadding="false" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toStartOf="@id/registration_status"
+            app:layout_constraintTop_toTopOf="parent" />
+        <TextView android:id="@+id/registration_status" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="4dp" android:paddingBottom="4dp"
+            android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" android:fontFamily="@font/outfit_semibold"
+            android:includeFontPadding="false" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        <TextView android:id="@+id/registration_date" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/home_ink" android:textSize="12sp" android:fontFamily="@font/outfit_regular" android:includeFontPadding="false"
+            app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/registration_name" android:layout_marginTop="18dp" />
+        <TextView android:id="@+id/registration_location" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/home_muted" android:textSize="12sp" android:fontFamily="@font/outfit_regular" android:includeFontPadding="false"
+            app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="@id/registration_date" app:layout_constraintBottom_toBottomOf="@id/registration_date" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/registration_cancel" android:layout_width="wrap_content" android:layout_height="36dp"
+            android:layout_marginTop="14dp" android:minWidth="0dp" android:minHeight="0dp" android:gravity="center" android:paddingStart="12dp" android:paddingEnd="12dp"
+            android:text="Batalkan Pendaftaran" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold"
+            android:fontFamily="@font/outfit_semibold" android:letterSpacing="0" app:cornerRadius="100dp"
+            app:backgroundTint="@color/home_red" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toBottomOf="@id/registration_date" />
+        <TextView android:id="@+id/registration_error" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:textColor="@color/home_red" android:textSize="12sp" android:fontFamily="@font/outfit_regular" android:includeFontPadding="false"
+            android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/registration_date" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

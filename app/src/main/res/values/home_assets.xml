@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Source logo: design-assets/hut_ri_81.svg. Profile intentionally uses a placeholder. -->
+    <item type="drawable" name="home_event_logo">@drawable/hut_ri_81</item>
+    <item type="drawable" name="home_profile_avatar">@drawable/ic_home_profile</item>
+</resources>

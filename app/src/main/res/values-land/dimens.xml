@@ -1,0 +1,5 @@
+<resources>
+    <dimen name="login_header_height">96dp</dimen>
+    <dimen name="login_form_padding">32dp</dimen>
+    <dimen name="login_panel_top_padding">28dp</dimen>
+</resources>

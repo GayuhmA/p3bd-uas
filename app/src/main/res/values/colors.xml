@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="login_primary">#CF210E</color>
+    <color name="login_panel">#FFF0EA</color>
+    <color name="login_surface">#FFFCFA</color>
+    <color name="login_on_primary">#FFFFFF</color>
+    <color name="login_text">#382B28</color>
+    <color name="login_secondary_text">#7B655F</color>
+    <color name="login_hint">#88736C</color>
+    <color name="login_outline">#E9D8D1</color>
+    <color name="login_error">#B3261E</color>
+    <color name="login_error_surface">#FCE1DC</color>
+    <color name="login_ripple">#33FFFFFF</color>
+</resources>

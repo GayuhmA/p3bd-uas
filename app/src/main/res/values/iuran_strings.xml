@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iuran_title">Iuran</string>
+    <string name="iuran_search_hint">Cari nama warga</string>
+    <string name="iuran_filter_all">Semua</string>
+    <string name="iuran_filter_lunas">Lunas</string>
+    <string name="iuran_filter_belum_lunas">Belum Lunas</string>
+
+    <!-- Transparansi -->
+    <string name="iuran_section_transparansi">Transparansi Iuran Warga</string>
+    <string name="iuran_status_lunas">Lunas</string>
+    <string name="iuran_status_belum_lunas">Belum Lunas</string>
+    <string name="iuran_status_menunggu">Menunggu Konfirmasi</string>
+    <string name="iuran_empty_transparansi">Belum ada data iuran warga</string>
+
+    <!-- Metode Pembayaran -->
+    <string name="iuran_section_metode">Metode Pembayaran</string>
+    <string name="iuran_tab_qris">QRIS</string>
+    <string name="iuran_tab_transfer">Transfer</string>
+    <string name="iuran_qris_nmid">NMID: ID1020987654321</string>
+    <string name="iuran_qris_panitia">PANITIA SEMARAK HUT RI</string>
+    <string name="iuran_qris_guideline_title">Panduan Pembayaran Qris</string>
+    <string name="iuran_qris_guide_1">1. Buka aplikasi pembayaran yang mendukung QRIS.</string>
+    <string name="iuran_qris_guide_2">2. Scan QRIS yang tersedia.</string>
+    <string name="iuran_qris_guide_3">3. Masukkan nominal pembayaran sesuai tagihan.</string>
+    <string name="iuran_qris_guide_4">4. Konfirmasi dan selesaikan pembayaran.</string>
+    <string name="iuran_qris_guide_5">5. Simpan bukti pembayaran.</string>
+    <string name="iuran_action_unduh_qris">Unduh QRIS</string>
+
+    <!-- Transfer info -->
+    <string name="iuran_transfer_bank_label">Bank Tujuan</string>
+    <string name="iuran_transfer_bank_name">Bank Central Asia (BCA)</string>
+    <string name="iuran_transfer_atas_nama_label">Atas Nama</string>
+    <string name="iuran_transfer_atas_nama_val">Panitia Semarak HUT RI ke-81</string>
+    <string name="iuran_transfer_no_rek_label">Nomor Rekening</string>
+    <string name="iuran_transfer_no_rek_val">88301928471</string>
+    <string name="iuran_transfer_copy">Salin</string>
+    <string name="iuran_transfer_guide_title">Panduan Pembayaran Transfer</string>
+    <string name="iuran_transfer_guide_1">1. Buka m-Banking atau kunjungi ATM bank Anda.</string>
+    <string name="iuran_transfer_guide_2">2. Pilih transfer ke sesama bank atau antar bank.</string>
+    <string name="iuran_transfer_guide_3">3. Masukkan nomor rekening tujuan di atas.</string>
+    <string name="iuran_transfer_guide_4">4. Masukkan nominal iuran dan selesaikan transaksi.</string>
+    <string name="iuran_transfer_guide_5">5. Simpan bukti transfer untuk konfirmasi.</string>
+
+    <!-- Konfirmasi Pembayaran -->
+    <string name="iuran_section_konfirmasi">Konfirmasi Pembayaran</string>
+    <string name="iuran_label_nama_kk">Nama Kepala Keluarga</string>
+    <string name="iuran_hint_nama_kk">Masukkan Nama</string>
+    <string name="iuran_label_nominal">Nominal Pembayaran</string>
+    <string name="iuran_hint_nominal">Rp.</string>
+    <string name="iuran_label_metode">Metode Pembayaran</string>
+    <string name="iuran_upload_placeholder">Klik atau Tarik Bukti Pembayaran di Sini</string>
+    <string name="iuran_action_kirim">Kirim Bukti Pembayaran</string>
+    <string name="iuran_sending">Mengirim Bukti Pembayaran…</string>
+</resources>

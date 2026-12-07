@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.IntentApp.FieldLabel" parent="Widget.AppCompat.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/login_text</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.IntentApp.Label</item>
+    </style>
+    <style name="Widget.IntentApp.InputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="hintEnabled">false</item>
+        <item name="boxBackgroundColor">@color/login_surface</item>
+        <item name="boxStrokeColor">@color/login_field_stroke</item>
+        <item name="boxStrokeErrorColor">@color/login_error</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1dp</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="startIconTint">@color/login_secondary_text</item>
+        <item name="endIconTint">@color/login_secondary_text</item>
+        <item name="errorTextColor">@color/login_error</item>
+        <item name="errorTextAppearance">@style/TextAppearance.IntentApp.Error</item>
+        <item name="errorIconDrawable">@null</item>
+    </style>
+    <style
+        name="Widget.IntentApp.LoginInput"
+        parent="Widget.MaterialComponents.TextInputEditText.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/login_field_height</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingBottom">16dp</item>
+        <item name="android:textColor">@color/login_text</item>
+        <item name="android:textColorHint">@color/login_hint</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textAppearance">@style/TextAppearance.IntentApp.Body</item>
+    </style>
+    <style name="TextAppearance.IntentApp.Error" parent="TextAppearance.IntentApp.Caption"/>
+</resources>

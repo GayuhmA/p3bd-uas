@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp">
+
+        <!-- Top Row: Name and Nominal -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/item_warga_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/outfit_bold"
+                android:includeFontPadding="false"
+                android:text="Budi Santoso"
+                android:textColor="#1E2022"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/item_warga_nominal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/outfit_bold"
+                android:includeFontPadding="false"
+                android:text="Rp. 150.000"
+                android:textColor="#1E2022"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Bottom Row: Status and Date -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/item_warga_status"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/outfit_semibold"
+                android:includeFontPadding="false"
+                android:text="Menunggu Konfirmasi"
+                android:textColor="#D48800"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/item_warga_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/outfit_regular"
+                android:includeFontPadding="false"
+                android:text="15 Agustus 2026, 21:20 WIB"
+                android:textColor="@color/home_muted"
+                android:textSize="10sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Subtle divider -->
+    <View
+        android:id="@+id/item_divider"
+        android:layout_width="match_parent"
+        android:layout_height="0.7dp"
+        android:background="#F0F0F2" />
+</LinearLayout>

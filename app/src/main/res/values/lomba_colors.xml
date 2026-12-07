@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Schedule status badges -->
+    <color name="lomba_badge_segera">#D91900</color>
+    <color name="lomba_badge_segera_text">#FFFFFF</color>
+    <color name="lomba_badge_selesai">#1FA463</color>
+    <color name="lomba_badge_selesai_text">#FFFFFF</color>
+
+    <!-- Registration status badges -->
+    <color name="lomba_status_open">#1FA463</color>
+    <color name="lomba_status_open_text">#FFFFFF</color>
+    <color name="lomba_status_closed">#D91900</color>
+    <color name="lomba_status_closed_text">#FFFFFF</color>
+
+    <!-- Category badges -->
+    <color name="lomba_category_dewasa">#FFF0C8</color>
+    <color name="lomba_category_dewasa_text">#8A6200</color>
+    <color name="lomba_category_umum">#FFF0C8</color>
+    <color name="lomba_category_umum_text">#8A6200</color>
+    <color name="lomba_category_anak">#FFE0C0</color>
+    <color name="lomba_category_anak_text">#954300</color>
+
+    <!-- Time pill surface -->
+    <color name="lomba_time_surface">#FFDDD9</color>
+    <color name="lomba_time_text">#D91900</color>
+
+    <!-- Register button disabled -->
+    <color name="lomba_btn_disabled">#C0C0C8</color>
+    <color name="lomba_btn_disabled_text">#FFFFFF</color>
+
+    <!-- Search bar -->
+    <color name="lomba_search_surface">#F0EFEF</color>
+    <color name="lomba_search_hint">#9A9A9A</color>
+</resources>

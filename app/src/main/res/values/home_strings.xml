@@ -1,0 +1,29 @@
+<resources>
+    <string name="home_edition">HUT RI ke-81</string>
+    <string name="home_brand">Semarak Kemerdekaan</string>
+    <string name="home_logo_description">Logo HUT RI ke-81</string>
+    <string name="home_date">15 Agustus 2026</string>
+    <string name="home_hero_title">Semarak HUT RI <font color="#D91900">ke-81</font></string>
+    <string name="home_hero_quote">“Nusantara Bersuka, Indonesia Berjaya”</string>
+    <string name="home_edition_number">81</string>
+    <string name="home_latest">Pengumuman Terbaru</string>
+    <string name="home_details">Lihat Detail</string>
+    <string name="home_live">Sedang Berlangsung</string>
+    <string name="home_stage">Penyisihan</string>
+    <string name="home_versus">VS</string>
+    <string name="home_match_detail">%1$s\n%2$s\n\n%3$s\nmelawan\n%4$s</string>
+    <string name="home_match_accessibility">%1$s, %2$s, %3$s melawan %4$s. Buka detail pertandingan.</string>
+    <string name="home_nav_home">Beranda</string>
+    <string name="home_nav_competitions">Lomba</string>
+    <string name="home_nav_participants">Peserta</string>
+    <string name="home_nav_finance">Keuangan</string>
+    <string name="home_nav_history">Riwayat</string>
+    <string name="home_nav_profile">Profil</string>
+    <string name="home_notifications">Notifikasi</string>
+    <string name="home_feature_unavailable">Halaman %1$s belum tersedia.</string>
+    <string name="home_close">Tutup</string>
+    <string name="home_no_announcement_title">Belum Ada Pengumuman</string>
+    <string name="home_no_announcement_desc">Saat ini belum ada pengumuman terbaru dari panitia.</string>
+    <string name="home_no_live_matches_title">Tidak Ada Pertandingan Berlangsung</string>
+    <string name="home_no_live_matches_desc">Saat ini belum ada pertandingan yang sedang berlangsung.</string>
+</resources>

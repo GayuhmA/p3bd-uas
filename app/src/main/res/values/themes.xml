@@ -1,0 +1,19 @@
+<resources>
+    <style name="Theme.IntentApp" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/login_primary</item>
+        <item name="colorOnPrimary">@color/login_on_primary</item>
+        <item name="android:fontFamily">@font/outfit_regular</item>
+        <item name="fontFamily">@font/outfit_regular</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.IntentApp.Headline</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.IntentApp.Section</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.IntentApp.CardTitle</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.IntentApp.Body</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.IntentApp.Body</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.IntentApp.Caption</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.IntentApp.Action</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.IntentApp.Label</item>
+        <item name="colorError">@color/login_error</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@color/login_panel</item>
+    </style>
+</resources>

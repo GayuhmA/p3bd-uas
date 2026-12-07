@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">IntentApp</string>
+    <string name="login_title">Selamat Datang!</string>
+    <string name="login_subtitle">Masuk untuk melanjutkan aktivitasmu.</string>
+    <string name="login_username">Username</string>
+    <string name="login_password">Kata sandi</string>
+    <string name="login_username_hint">Masukkan username</string>
+    <string name="login_password_hint">Masukkan kata sandi</string>
+    <string name="login_help">Akun diberikan oleh admin. Hubungi admin jika kamu memerlukan bantuan untuk masuk.</string>
+    <string name="login_action">Log In</string>
+    <string name="login_username_required">Username belum diisi.</string>
+    <string name="login_password_required">Kata sandi belum diisi.</string>
+    <string name="login_invalid_credentials">Username atau kata sandi salah. Silakan coba lagi.</string>
+    <string name="auth_role_forbidden">Aplikasi hanya untuk warga.</string>
+    <string name="login_loading">Memproses…</string>
+    <string name="auth_network_error">Tidak dapat terhubung. Periksa koneksi internet lalu coba lagi.</string>
+    <string name="auth_timeout">Server belum merespons. Silakan coba lagi.</string>
+    <string name="auth_server_error">Server sedang bermasalah. Silakan coba lagi nanti.</string>
+    <string name="auth_rate_limited">Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.</string>
+    <string name="auth_request_failed">Permintaan gagal. Silakan coba lagi.</string>
+    <string name="auth_response_error">Respons server tidak dapat dibaca. Silakan coba lagi nanti.</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_name">Nama</string>
+    <string name="profile_logout">Logout</string>
+    <string name="profile_logging_out">Sedang keluar…</string>
+    <string name="profile_loading">Memuat profil</string>
+    <string name="profile_retry">Coba lagi</string>
+    <string name="profile_back">Kembali ke beranda</string>
+</resources>

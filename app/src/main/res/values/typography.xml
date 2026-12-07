@@ -1,0 +1,67 @@
+<resources>
+    <!-- One type scale for both screens. Real font weights avoid synthetic bold. -->
+    <style name="TextAppearance.IntentApp.Base" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+    <style name="TextAppearance.IntentApp.Headline" parent="TextAppearance.IntentApp.Base">
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="fontFamily">@font/outfit_bold</item>
+        <item name="android:textSize">28sp</item>
+    </style>
+    <style name="TextAppearance.IntentApp.Hero" parent="TextAppearance.IntentApp.Base">
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="fontFamily">@font/outfit_bold</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+    <style name="TextAppearance.IntentApp.Section" parent="TextAppearance.IntentApp.Base">
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="fontFamily">@font/outfit_bold</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+    <style name="TextAppearance.IntentApp.CardTitle" parent="TextAppearance.IntentApp.Base">
+        <item name="android:fontFamily">@font/outfit_semibold</item>
+        <item name="fontFamily">@font/outfit_semibold</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+    <style name="TextAppearance.IntentApp.Brand" parent="TextAppearance.IntentApp.Base">
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="fontFamily">@font/outfit_bold</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="TextAppearance.IntentApp.Body" parent="TextAppearance.IntentApp.Base">
+        <item name="android:fontFamily">@font/outfit_regular</item>
+        <item name="fontFamily">@font/outfit_regular</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="TextAppearance.IntentApp.Caption" parent="TextAppearance.IntentApp.Base">
+        <item name="android:fontFamily">@font/outfit_regular</item>
+        <item name="fontFamily">@font/outfit_regular</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="TextAppearance.IntentApp.Label" parent="TextAppearance.IntentApp.Base">
+        <item name="android:fontFamily">@font/outfit_medium</item>
+        <item name="fontFamily">@font/outfit_medium</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="TextAppearance.IntentApp.Action" parent="TextAppearance.IntentApp.Base">
+        <item name="android:fontFamily">@font/outfit_semibold</item>
+        <item name="fontFamily">@font/outfit_semibold</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="TextAppearance.IntentApp.Navigation" parent="TextAppearance.IntentApp.Base">
+        <item name="android:fontFamily">@font/outfit_semibold</item>
+        <item name="fontFamily">@font/outfit_semibold</item>
+        <item name="android:textSize">10sp</item>
+    </style>
+    <style name="TextAppearance.IntentApp.Watermark" parent="TextAppearance.IntentApp.Base">
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="fontFamily">@font/outfit_bold</item>
+        <item name="android:textSize">128sp</item>
+    </style>
+    <style name="TextAppearance.IntentApp.Versus" parent="TextAppearance.IntentApp.Base">
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="fontFamily">@font/outfit_bold</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+</resources>

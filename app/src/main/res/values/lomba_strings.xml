@@ -1,0 +1,46 @@
+<resources>
+    <!-- Page -->
+    <string name="lomba_title">Lomba</string>
+    <string name="lomba_search_hint">Cari nama lomba, lokasi, atau status</string>
+    <string name="lomba_search_desc">Cari lomba</string>
+
+    <!-- Filter tabs -->
+    <string name="lomba_filter_all">Semua</string>
+    <string name="lomba_filter_upcoming">Segera</string>
+    <string name="lomba_filter_done">Selesai</string>
+
+    <!-- Section headers -->
+    <string name="lomba_section_schedule">Jadwal dan Agenda Perlombaan</string>
+    <string name="lomba_section_registration">Daftar dan Detail Lomba</string>
+
+    <!-- Status labels -->
+    <string name="lomba_status_segera">Segera</string>
+    <string name="lomba_status_selesai">Selesai</string>
+    <string name="lomba_status_dibuka">Dibuka</string>
+    <string name="lomba_status_ditutup">Ditutup</string>
+
+    <!-- Categories -->
+    <string name="lomba_category_dewasa">Dewasa</string>
+    <string name="lomba_category_umum">Umum</string>
+    <string name="lomba_category_anak">Anak-anak</string>
+
+    <!-- Actions & States -->
+    <string name="lomba_register_action">Daftar Sekarang</string>
+    <string name="lomba_status_terdaftar">Terdaftar</string>
+    <string name="lomba_registering">Mendaftar…</string>
+
+    <!-- Empty States: Schedule -->
+    <string name="lomba_empty_schedule_title">Tidak Ada Jadwal Lomba</string>
+    <string name="lomba_empty_schedule_desc">Belum ada jadwal perlombaan yang tersedia saat ini.</string>
+    <string name="lomba_empty_schedule_upcoming_title">Tidak Ada Jadwal Segera</string>
+    <string name="lomba_empty_schedule_upcoming_desc">Belum ada perlombaan yang akan datang.</string>
+    <string name="lomba_empty_schedule_done_title">Tidak Ada Jadwal Selesai</string>
+    <string name="lomba_empty_schedule_done_desc">Belum ada perlombaan yang berstatus selesai.</string>
+    <string name="lomba_empty_schedule_search">Tidak ada jadwal lomba yang sesuai dengan kata kunci pencarian.</string>
+
+    <!-- Empty States: Registration -->
+    <string name="lomba_empty_registration_title">Tidak Ada Perlombaan</string>
+    <string name="lomba_empty_registration_desc">Belum ada perlombaan yang tersedia untuk pendaftaran saat ini.</string>
+    <string name="lomba_empty_registration_search_title">Lomba Tidak Ditemukan</string>
+    <string name="lomba_empty_registration_search_desc">Tidak ada lomba yang sesuai dengan pencarian Anda.</string>
+</resources>

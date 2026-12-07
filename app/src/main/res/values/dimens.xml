@@ -1,0 +1,9 @@
+<resources>
+    <dimen name="login_header_height">356dp</dimen>
+    <dimen name="login_form_padding">28dp</dimen>
+    <dimen name="login_form_max_width">440dp</dimen>
+    <dimen name="login_panel_top_padding">28dp</dimen>
+    <dimen name="login_panel_bottom_padding">20dp</dimen>
+    <dimen name="login_field_height">56dp</dimen>
+    <dimen name="login_corner_radius">32dp</dimen>
+</resources>

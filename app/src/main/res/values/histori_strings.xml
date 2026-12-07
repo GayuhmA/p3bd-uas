@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="histori_title">Histori</string>
+    <string name="histori_kilas_balik_prefix">Kilas Balik Semarak </string>
+    <string name="histori_semarak_prefix">Semarak HUT RI Ke- </string>
+    <string name="histori_default_theme">“Merdeka Dirayakan, Kebersamaan Dikuatkan”</string>
+    <string name="histori_default_date">14 – 17 Agustus 2025</string>
+    <string name="histori_default_desc">Perayaan Hari Ulang Tahun ke-80 Kemerdekaan Republik Indonesia telah dilaksanakan selama empat hari dengan penuh semangat dan antusiasme dari seluruh warga. Berbagai rangkaian kegiatan turut memeriahkan perayaan, mulai dari berbagai perlombaan antarwarga hingga Malam Tirakatan yang dilaksanakan sebagai bentuk rasa syukur dan penghormatan terhadap perjuangan para pahlawan. Seluruh kegiatan berlangsung dengan meriah dan penuh kebersamaan, sekaligus menjadi kesempatan bagi warga untuk saling mengenal, mempererat silaturahmi, serta membangun semangat gotong royong di lingkungan bersama.</string>
+
+    <string name="histori_section_lomba">Cabang Lomba dan Pemenang</string>
+    <string name="histori_search_hint">Cari Nama, Kategori, Lokasi, atau Pemenang</string>
+    <string name="histori_empty_lomba">Belum ada data cabang lomba dan pemenang</string>
+
+    <string name="histori_section_album">Album dan Dokumentasi</string>
+    <string name="histori_action_lihat_album">Lihat Album</string>
+    <string name="histori_empty_album">Belum ada album dokumentasi</string>
+</resources>

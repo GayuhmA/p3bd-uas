@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/outfit_bold"
+        android:text="Edit Data Diri"
+        android:textColor="@color/home_red"
+        android:textSize="20sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/outfit_regular"
+        android:text="Perbarui informasi profil warga Anda"
+        android:textColor="@color/home_muted"
+        android:textSize="12sp" />
+
+    <!-- Nama Lengkap -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/outfit_semibold"
+        android:text="Nama Lengkap Sesuai KTP"
+        android:textColor="#1E2022"
+        android:textSize="13sp" />
+
+    <EditText
+        android:id="@+id/edit_nama"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_profile_input_box"
+        android:fontFamily="@font/outfit_regular"
+        android:hint="Masukkan nama lengkap"
+        android:inputType="textPersonName"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:textColor="#1E2022"
+        android:textSize="13sp" />
+
+    <!-- Tempat Lahir -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/outfit_semibold"
+        android:text="Tempat Lahir"
+        android:textColor="#1E2022"
+        android:textSize="13sp" />
+
+    <EditText
+        android:id="@+id/edit_tempat_lahir"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_profile_input_box"
+        android:fontFamily="@font/outfit_regular"
+        android:hint="Contoh: Bandung"
+        android:inputType="text"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:textColor="#1E2022"
+        android:textSize="13sp" />
+
+    <!-- Tanggal Lahir -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/outfit_semibold"
+        android:text="Tanggal Lahir"
+        android:textColor="#1E2022"
+        android:textSize="13sp" />
+
+    <EditText
+        android:id="@+id/edit_tanggal_lahir"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_profile_input_box"
+        android:focusable="false"
+        android:clickable="true"
+        android:fontFamily="@font/outfit_regular"
+        android:hint="Pilih tanggal lahir (YYYY-MM-DD)"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:textColor="#1E2022"
+        android:textSize="13sp" />
+
+    <!-- Alamat Sesuai KTP -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/outfit_semibold"
+        android:text="Alamat Sesuai KTP"
+        android:textColor="#1E2022"
+        android:textSize="13sp" />
+
+    <EditText
+        android:id="@+id/edit_alamat"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_profile_input_box"
+        android:fontFamily="@font/outfit_regular"
+        android:gravity="top|start"
+        android:hint="Masukkan alamat lengkap"
+        android:inputType="textMultiLine"
+        android:paddingStart="12dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="8dp"
+        android:textColor="#1E2022"
+        android:textSize="13sp" />
+
+    <!-- Nomor WhatsApp / Telepon -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/outfit_semibold"
+        android:text="Nomor WhatsApp / Telepon"
+        android:textColor="#1E2022"
+        android:textSize="13sp" />
+
+    <EditText
+        android:id="@+id/edit_no_hp"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_profile_input_box"
+        android:fontFamily="@font/outfit_regular"
+        android:hint="Contoh: 08987654321"
+        android:inputType="phone"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:textColor="#1E2022"
+        android:textSize="13sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:gravity="end"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_cancel_edit"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:text="Batal"
+            android:textAllCaps="false"
+            android:textColor="@color/home_muted" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_save_edit"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginStart="8dp"
+            android:backgroundTint="@color/home_red"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:cornerRadius="100dp"
+            android:text="Simpan Profil"
+            android:textAllCaps="false"
+            android:textColor="@color/home_white" />
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,5 @@
+<!-- Drawable: bg_lomba_content.xml — peach page background identical to home -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="28dp" />
+    <solid android:color="@color/home_peach" />
+</shape>

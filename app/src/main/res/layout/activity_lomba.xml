@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/lomba_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/home_white"
+    tools:context=".lomba.LombaActivity">
+
+    <!-- ── Header ──────────────────────────────────────────────────────────── -->
+    <LinearLayout
+        android:id="@+id/lomba_header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="14dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:layout_width="74dp"
+            android:layout_height="42dp"
+            android:src="@drawable/hut_ri_81"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/home_logo_description" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="8dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Widget.IntentApp.HomeText"
+                android:text="@string/home_edition"
+                android:textColor="@color/home_muted"
+                android:textAppearance="@style/TextAppearance.IntentApp.Caption" />
+
+            <TextView
+                android:id="@+id/lomba_brand"
+                style="@style/Widget.IntentApp.HomeText"
+                android:layout_marginTop="2dp"
+                android:text="@string/home_brand"
+                android:textColor="@color/home_red"
+                android:textAppearance="@style/TextAppearance.IntentApp.Brand" />
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/lomba_notifications"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="13dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_home_bell"
+            android:contentDescription="@string/home_notifications"
+            app:tint="@color/home_red" />
+    </LinearLayout>
+
+    <!-- ── Scrollable body ─────────────────────────────────────────────────── -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/lomba_scroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        android:clipToPadding="false"
+        app:layout_constraintTop_toBottomOf="@id/lomba_header"
+        app:layout_constraintBottom_toTopOf="@id/lomba_bottom_nav"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_lomba_content"
+            android:paddingBottom="24dp">
+
+            <!-- ── Search bar ────────────────────────────────────────────── -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_lomba_search"
+                android:elevation="2dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="12dp">
+
+                <EditText
+                    android:id="@+id/lomba_search"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="@string/lomba_search_hint"
+                    android:textColorHint="@color/lomba_search_hint"
+                    android:textColor="@color/home_ink"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/outfit_regular"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:contentDescription="@string/lomba_search_desc" />
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_lomba_search"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    app:tint="@color/lomba_search_hint" />
+            </LinearLayout>
+
+            <!-- ── Filter tabs ───────────────────────────────────────────── -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="24dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/filter_all"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:text="@string/lomba_filter_all"
+                    android:gravity="center"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/bg_lomba_filter_active"
+                    android:includeFontPadding="false" />
+
+                <TextView
+                    android:id="@+id/filter_upcoming"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:text="@string/lomba_filter_upcoming"
+                    android:gravity="center"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:textSize="12sp"
+                    android:textColor="@color/home_ink"
+                    android:background="@drawable/bg_lomba_filter_inactive"
+                    android:layout_marginStart="8dp"
+                    android:includeFontPadding="false" />
+
+                <TextView
+                    android:id="@+id/filter_done"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:text="@string/lomba_filter_done"
+                    android:gravity="center"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:textSize="12sp"
+                    android:textColor="@color/home_ink"
+                    android:background="@drawable/bg_lomba_filter_inactive"
+                    android:layout_marginStart="8dp"
+                    android:includeFontPadding="false" />
+            </LinearLayout>
+
+            <!-- ── Section: Jadwal dan Agenda ────────────────────────────── -->
+            <TextView
+                android:id="@+id/section_schedule"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/lomba_section_schedule"
+                android:textColor="@color/home_red"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:includeFontPadding="false"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="26dp"
+                android:layout_marginBottom="16dp"
+                android:fontFamily="@font/outfit_bold" />
+
+            <LinearLayout
+                android:id="@+id/schedule_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/empty_schedule_card"
+                style="@style/Widget.IntentApp.HomeCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="20dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/home_outline"
+                android:visibility="gone">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="24dp"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                    <ImageView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:src="@drawable/ic_home_calendar"
+                        android:contentDescription="@null"
+                        app:tint="@color/home_muted"/>
+                    <TextView
+                        android:id="@+id/empty_schedule_title"
+                        style="@style/Widget.IntentApp.HomeText"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/lomba_empty_schedule_title"
+                        android:textColor="@color/home_ink"
+                        android:gravity="center"
+                        android:textAppearance="@style/TextAppearance.IntentApp.CardTitle"/>
+                    <TextView
+                        android:id="@+id/empty_schedule_desc"
+                        style="@style/Widget.IntentApp.HomeText"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/lomba_empty_schedule_desc"
+                        android:textColor="@color/home_muted"
+                        android:gravity="center"
+                        android:textAppearance="@style/TextAppearance.IntentApp.Caption"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ── Section: Daftar dan Detail Lomba ──────────────────────── -->
+            <TextView
+                android:id="@+id/section_registration"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/lomba_section_registration"
+                android:textColor="@color/home_red"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:includeFontPadding="false"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="26dp"
+                android:layout_marginBottom="16dp"
+                android:fontFamily="@font/outfit_bold" />
+
+            <LinearLayout
+                android:id="@+id/registration_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/empty_registration_card"
+                style="@style/Widget.IntentApp.HomeCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="20dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/home_outline"
+                android:visibility="gone">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="24dp"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                    <ImageView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:src="@drawable/ic_home_trophy"
+                        android:contentDescription="@null"
+                        app:tint="@color/home_muted"/>
+                    <TextView
+                        android:id="@+id/empty_registration_title"
+                        style="@style/Widget.IntentApp.HomeText"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/lomba_empty_registration_title"
+                        android:textColor="@color/home_ink"
+                        android:gravity="center"
+                        android:textAppearance="@style/TextAppearance.IntentApp.CardTitle"/>
+                    <TextView
+                        android:id="@+id/empty_registration_desc"
+                        style="@style/Widget.IntentApp.HomeText"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/lomba_empty_registration_desc"
+                        android:textColor="@color/home_muted"
+                        android:gravity="center"
+                        android:textAppearance="@style/TextAppearance.IntentApp.Caption"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ── Bottom navigation (same as Home) ──────────────────────────────── -->
+    <LinearLayout
+        android:id="@+id/lomba_bottom_nav"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_home_nav"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="4dp"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:id="@+id/nav_home"
+            style="@style/Widget.IntentApp.HomeNav"
+            android:contentDescription="@string/home_nav_home">
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_home_home"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                app:tint="@color/home_muted" />
+        </LinearLayout>
+
+        <!-- Lomba tab — ACTIVE -->
+        <LinearLayout
+            android:id="@+id/nav_lomba"
+            style="@style/Widget.IntentApp.HomeNav"
+            android:contentDescription="@string/home_nav_competitions">
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_home_trophy"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                app:tint="@color/home_red" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/home_nav_competitions"
+                android:textColor="@color/home_red"
+                android:includeFontPadding="false"
+                android:importantForAccessibility="no"
+                android:textAppearance="@style/TextAppearance.IntentApp.Navigation" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_participants"
+            style="@style/Widget.IntentApp.HomeNav"
+            android:contentDescription="@string/home_nav_participants">
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_home_participants"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                app:tint="@color/home_muted" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_finance"
+            style="@style/Widget.IntentApp.HomeNav"
+            android:contentDescription="@string/home_nav_finance">
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_home_wallet"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                app:tint="@color/home_muted" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_history"
+            style="@style/Widget.IntentApp.HomeNav"
+            android:contentDescription="@string/home_nav_history">
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_home_history"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                app:tint="@color/home_muted" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_profile"
+            style="@style/Widget.IntentApp.HomeNav"
+            android:contentDescription="@string/home_nav_profile">
+            <com.google.android.material.imageview.ShapeableImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/home_profile_avatar"
+                android:scaleType="centerCrop"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.IntentApp.Avatar" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

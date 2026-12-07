@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/outfit_bold"
+        android:text="Kelola Sandi"
+        android:textColor="@color/home_red"
+        android:textSize="20sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/outfit_regular"
+        android:text="Ubah kata sandi akun warga Anda"
+        android:textColor="@color/home_muted"
+        android:textSize="12sp" />
+
+    <!-- Password Lama -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/outfit_semibold"
+        android:text="Kata Sandi Saat Ini"
+        android:textColor="#1E2022"
+        android:textSize="13sp" />
+
+    <EditText
+        android:id="@+id/edit_old_password"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_profile_input_box"
+        android:fontFamily="@font/outfit_regular"
+        android:hint="Masukkan kata sandi saat ini"
+        android:inputType="textPassword"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:textColor="#1E2022"
+        android:textSize="13sp" />
+
+    <!-- Password Baru -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/outfit_semibold"
+        android:text="Kata Sandi Baru"
+        android:textColor="#1E2022"
+        android:textSize="13sp" />
+
+    <EditText
+        android:id="@+id/edit_new_password"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_profile_input_box"
+        android:fontFamily="@font/outfit_regular"
+        android:hint="Minimal 8 karakter"
+        android:inputType="textPassword"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:textColor="#1E2022"
+        android:textSize="13sp" />
+
+    <!-- Konfirmasi Password Baru -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/outfit_semibold"
+        android:text="Konfirmasi Kata Sandi Baru"
+        android:textColor="#1E2022"
+        android:textSize="13sp" />
+
+    <EditText
+        android:id="@+id/edit_confirm_password"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_profile_input_box"
+        android:fontFamily="@font/outfit_regular"
+        android:hint="Ulangi kata sandi baru"
+        android:inputType="textPassword"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:textColor="#1E2022"
+        android:textSize="13sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:gravity="end"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_cancel_password"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:text="Batal"
+            android:textAllCaps="false"
+            android:textColor="@color/home_muted" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_save_password"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginStart="8dp"
+            android:backgroundTint="@color/home_red"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:cornerRadius="100dp"
+            android:text="Ubah Sandi"
+            android:textAllCaps="false"
+            android:textColor="@color/home_white" />
+    </LinearLayout>
+
+</LinearLayout>
