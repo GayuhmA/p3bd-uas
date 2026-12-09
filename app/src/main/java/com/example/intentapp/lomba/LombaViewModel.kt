@@ -11,6 +11,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class LombaViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -26,8 +29,9 @@ class LombaViewModel(application: Application) : AndroidViewModel(application) {
 
         viewModelScope.launch {
             try {
+                val todayDate = todayIsoDate()
                 val lombaResult = repository.getLombaList(token)
-                val jadwalResult = repository.getJadwalList(token)
+                val jadwalResult = repository.getJadwalList(token, tanggal = todayDate)
                 val pendaftaranResult = if (!token.isNullOrBlank()) {
                     repository.getRiwayatPendaftaran(token)
                 } else null
@@ -50,7 +54,12 @@ class LombaViewModel(application: Application) : AndroidViewModel(application) {
                     ?.mapNotNull { it.idLomba ?: it.lomba?.idLomba }
                     ?.toSet() ?: emptySet()
 
-                val scheduleModels = mapSchedules(jadwals, lombas)
+                val scheduleModels = mapSchedules(
+                    jadwals = jadwals,
+                    lombas = lombas,
+                    jadwalSuccess = jadwalResult.isSuccess,
+                    todayDate = todayDate,
+                )
                 val registrationModels = mapRegistrations(lombas, registeredIds)
 
                 mutableUiState.update { current ->
@@ -121,8 +130,16 @@ class LombaViewModel(application: Application) : AndroidViewModel(application) {
         mutableUiState.update { it.copy(registrationSuccessMessage = null, errorMessage = null) }
     }
 
-    private fun mapSchedules(jadwals: List<JadwalItem>, lombas: List<LombaItem>): List<ScheduleItemUiModel> {
-        if (jadwals.isNotEmpty()) {
+    private fun todayIsoDate(): String =
+        SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+
+    private fun mapSchedules(
+        jadwals: List<JadwalItem>,
+        lombas: List<LombaItem>,
+        jadwalSuccess: Boolean,
+        todayDate: String,
+    ): List<ScheduleItemUiModel> {
+        if (jadwalSuccess) {
             val statusLookup = mutableMapOf<Long, String>()
             lombas.forEach { lomba ->
                 lomba.jadwal?.forEach { j ->
@@ -151,21 +168,25 @@ class LombaViewModel(application: Application) : AndroidViewModel(application) {
             }
         } else {
             return lombas.flatMap { lomba ->
-                lomba.jadwal?.map { j ->
-                    val timeRange = listOfNotNull(j.waktuMulai?.take(5), j.waktuSelesai?.take(5))
-                        .filter { it.isNotBlank() }
-                        .joinToString(" - ")
-                    ScheduleItemUiModel(
-                        idJadwal = j.idJadwal ?: 0L,
-                        idLomba = lomba.idLomba,
-                        name = lomba.namaLomba,
-                        location = j.lokasi?.takeIf { it.isNotBlank() } ?: "-",
-                        time = timeRange.ifBlank { "-" },
-                        date = j.tanggal?.let { formatDate(it) } ?: "-",
-                        status = j.statusJadwal.toScheduleStatus(),
-                        rawStatus = j.statusJadwal,
-                    )
-                } ?: emptyList()
+                lomba.jadwal
+                    ?.filter { j ->
+                        j.tanggal?.trim()?.substringBefore('T')?.substringBefore(' ') == todayDate
+                    }
+                    ?.map { j ->
+                        val timeRange = listOfNotNull(j.waktuMulai?.take(5), j.waktuSelesai?.take(5))
+                            .filter { it.isNotBlank() }
+                            .joinToString(" - ")
+                        ScheduleItemUiModel(
+                            idJadwal = j.idJadwal ?: 0L,
+                            idLomba = lomba.idLomba,
+                            name = lomba.namaLomba,
+                            location = j.lokasi?.takeIf { it.isNotBlank() } ?: "-",
+                            time = timeRange.ifBlank { "-" },
+                            date = j.tanggal?.let { formatDate(it) } ?: "-",
+                            status = j.statusJadwal.toScheduleStatus(),
+                            rawStatus = j.statusJadwal,
+                        )
+                    } ?: emptyList()
             }
         }
     }

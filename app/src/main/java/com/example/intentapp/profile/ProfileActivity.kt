@@ -160,7 +160,7 @@ class ProfileActivity : AppCompatActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.state.collect { state ->
                     with(binding) {
-                        val initial = state.name.trim().firstOrNull()?.uppercaseChar()?.toString() ?: "H"
+                        val initial = state.name.trim().firstOrNull()?.uppercaseChar()?.toString() ?: ""
                         textAvatarInitial.text = initial
                         textNavInitial.text = initial
 

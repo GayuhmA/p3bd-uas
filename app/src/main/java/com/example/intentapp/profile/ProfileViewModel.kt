@@ -20,19 +20,19 @@ import kotlinx.coroutines.launch
 import retrofit2.HttpException
 
 data class ProfileUiState(
-    val name: String = "Hadi Setiawan",
-    val role: String = "Warga",
-    val tempatLahir: String = "Bandung",
-    val tanggalLahir: String = "1979-05-18",
-    val ttlFormatted: String = "Bandung, 18 Mei 1979",
-    val alamat: String = "Jl. Cempaka Raya No. 18, RT 03/RW 05\nKel. Baciro, Kec. Gondokusuman, Kota Yogyakarta",
-    val noHp: String = "08987654321",
-    val rwName: String = "Kurniawan Nugroho",
-    val rwTitle: String = "Ketua RW 05",
-    val rwPhone: String = "6281234567890",
-    val rtName: String = "Bayu Mahendra",
-    val rtTitle: String = "Ketua RT 03",
-    val rtPhone: String = "6281234567891",
+    val name: String = "",
+    val role: String = "",
+    val tempatLahir: String = "",
+    val tanggalLahir: String = "",
+    val ttlFormatted: String = "",
+    val alamat: String = "",
+    val noHp: String = "",
+    val rwName: String = "",
+    val rwTitle: String = "",
+    val rwPhone: String = "",
+    val rtName: String = "",
+    val rtTitle: String = "",
+    val rtPhone: String = "",
     val isLoading: Boolean = false,
     val isLoggingOut: Boolean = false,
     val isLoggedOut: Boolean = false,
@@ -72,19 +72,18 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
 
                 val rawNama = warga?.nama?.takeIf { it.isNotBlank() }
                     ?: data?.username?.takeIf { it.isNotBlank() }
-                    ?: "Hadi Setiawan"
+                    ?: "-"
 
-                val rawTempat = warga?.tempatLahir?.takeIf { it.isNotBlank() } ?: "Bandung"
-                val rawTgl = warga?.tanggalLahir?.takeIf { it.isNotBlank() } ?: "1979-05-18"
-                val ttlStr = formatTtl(rawTempat, rawTgl)
+                val rawTempat = warga?.tempatLahir?.takeIf { it.isNotBlank() } ?: ""
+                val rawTgl = warga?.tanggalLahir?.takeIf { it.isNotBlank() } ?: ""
+                val ttlStr = formatTtl(rawTempat, rawTgl).ifBlank { "-" }
 
-                val rawAlamat = warga?.alamat?.takeIf { it.isNotBlank() }
-                    ?: "Jl. Cempaka Raya No. 18, RT 03/RW 05\nKel. Baciro, Kec. Gondokusuman, Kota Yogyakarta"
+                val rawAlamat = warga?.alamat?.takeIf { it.isNotBlank() } ?: "-"
 
-                val rawPhone = warga?.noHp?.takeIf { it.isNotBlank() } ?: "08987654321"
+                val rawPhone = warga?.noHp?.takeIf { it.isNotBlank() } ?: "-"
 
-                val rwNum = warga?.rw?.nomorRw?.takeIf { it.isNotBlank() } ?: "05"
-                val rtNum = warga?.rt?.nomorRt?.takeIf { it.isNotBlank() } ?: "03"
+                val rwNum = warga?.rw?.nomorRw?.takeIf { it.isNotBlank() }
+                val rtNum = warga?.rt?.nomorRt?.takeIf { it.isNotBlank() }
 
                 mutableState.update { current ->
                     current.copy(
@@ -95,8 +94,10 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
                         ttlFormatted = ttlStr,
                         alamat = rawAlamat,
                         noHp = rawPhone,
-                        rwTitle = "Ketua RW $rwNum",
-                        rtTitle = "Ketua RT $rtNum",
+                        rwName = rwNum?.let { "Ketua RW $it" } ?: "-",
+                        rwTitle = rwNum?.let { "RW $it" } ?: "-",
+                        rtName = rtNum?.let { "Ketua RT $it" } ?: "-",
+                        rtTitle = rtNum?.let { "RT $it" } ?: "-",
                         isLoading = false,
                         error = null,
                     )

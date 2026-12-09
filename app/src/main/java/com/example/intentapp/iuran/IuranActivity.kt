@@ -218,7 +218,10 @@ class IuranActivity : AppCompatActivity() {
             }
         }
 
-        transparansiLastUpdated.text = "Terakhir diperbarui: ${state.lastUpdatedText}"
+        transparansiLastUpdated.isVisible = state.lastUpdatedText.isNotBlank()
+        if (state.lastUpdatedText.isNotBlank()) {
+            transparansiLastUpdated.text = "Terakhir diperbarui: ${state.lastUpdatedText}"
+        }
 
         // Pagination buttons
         val cur = state.currentPage
@@ -267,9 +270,13 @@ class IuranActivity : AppCompatActivity() {
 
         // QRIS image
         if (state.qrisBitmap != null) {
+            qrisImageView.isVisible = true
             qrisImageView.setImageBitmap(state.qrisBitmap)
+            btnUnduhQris.isEnabled = true
         } else {
-            qrisImageView.setImageResource(R.drawable.ic_iuran_qris_placeholder)
+            qrisImageView.setImageDrawable(null)
+            qrisImageView.isVisible = false
+            btnUnduhQris.isEnabled = false
         }
 
         // Transfer info

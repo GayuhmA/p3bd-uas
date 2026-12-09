@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/profile_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -116,7 +117,7 @@
                                 android:fontFamily="@font/outfit_bold"
                                 android:gravity="center"
                                 android:includeFontPadding="false"
-                                android:text="H"
+                                tools:text="H"
                                 android:textColor="@color/home_white"
                                 android:textSize="32sp" />
                         </FrameLayout>
@@ -133,7 +134,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/outfit_bold"
-                                android:text="Hadi Setiawan"
+                                tools:text="Hadi Setiawan"
                                 android:textColor="@color/home_red"
                                 android:textSize="18sp" />
 
@@ -148,7 +149,7 @@
                                 android:paddingTop="3dp"
                                 android:paddingEnd="14dp"
                                 android:paddingBottom="3dp"
-                                android:text="Warga"
+                                tools:text="Warga"
                                 android:textColor="#B27B00"
                                 android:textSize="11sp" />
                         </LinearLayout>
@@ -220,7 +221,7 @@
                         android:paddingTop="10dp"
                         android:paddingEnd="14dp"
                         android:paddingBottom="10dp"
-                        android:text="Hadi Setiawan"
+                        tools:text="Hadi Setiawan"
                         android:textColor="#2D3142"
                         android:textSize="13sp" />
 
@@ -245,7 +246,7 @@
                         android:paddingTop="10dp"
                         android:paddingEnd="14dp"
                         android:paddingBottom="10dp"
-                        android:text="Bandung, 18 Mei 1979"
+                        tools:text="Bandung, 18 Mei 1979"
                         android:textColor="#2D3142"
                         android:textSize="13sp" />
 
@@ -271,7 +272,7 @@
                         android:paddingTop="10dp"
                         android:paddingEnd="14dp"
                         android:paddingBottom="10dp"
-                        android:text="Jl. Cempaka Raya No. 18, RT 03/RW 05\nKel. Baciro, Kec. Gondokusuman, Kota Yogyakarta"
+                        tools:text="Jl. Cempaka Raya No. 18, RT 03/RW 05\nKel. Baciro, Kec. Gondokusuman, Kota Yogyakarta"
                         android:textColor="#2D3142"
                         android:textSize="13sp" />
 
@@ -295,7 +296,7 @@
                         android:paddingTop="10dp"
                         android:paddingEnd="14dp"
                         android:paddingBottom="10dp"
-                        android:text="08987654321"
+                        tools:text="08987654321"
                         android:textColor="#2D3142"
                         android:textSize="13sp" />
                 </LinearLayout>
@@ -352,7 +353,7 @@
                                 android:ellipsize="end"
                                 android:fontFamily="@font/outfit_bold"
                                 android:maxLines="1"
-                                android:text="Kurniawan Nugroho"
+                                tools:text="Kurniawan Nugroho"
                                 android:textColor="#1E2022"
                                 android:textSize="12sp" />
 
@@ -362,7 +363,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:fontFamily="@font/outfit_regular"
-                                android:text="Ketua RW 05"
+                                tools:text="Ketua RW 05"
                                 android:textColor="#656B79"
                                 android:textSize="11sp" />
 
@@ -400,7 +401,7 @@
                                 android:ellipsize="end"
                                 android:fontFamily="@font/outfit_bold"
                                 android:maxLines="1"
-                                android:text="Bayu Mahendra"
+                                tools:text="Bayu Mahendra"
                                 android:textColor="#1E2022"
                                 android:textSize="12sp" />
 
@@ -410,7 +411,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:fontFamily="@font/outfit_regular"
-                                android:text="Ketua RT 03"
+                                tools:text="Ketua RT 03"
                                 android:textColor="#656B79"
                                 android:textSize="11sp" />
 
@@ -575,7 +576,7 @@
                     android:fontFamily="@font/outfit_bold"
                     android:gravity="center"
                     android:includeFontPadding="false"
-                    android:text="H"
+                    tools:text="H"
                     android:textColor="@color/home_white"
                     android:textSize="12sp" />
             </FrameLayout>

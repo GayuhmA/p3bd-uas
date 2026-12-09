@@ -31,6 +31,7 @@ class HistoriViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch {
             var periodModels = emptyList<HistoriPeriodeUiModel>()
             var selected: HistoriPeriodeUiModel? = null
+            var errorMsg: String? = null
 
             if (!token.isNullOrBlank()) {
                 val periodeResult = repository.getDaftarHistori(token)
@@ -39,12 +40,9 @@ class HistoriViewModel(application: Application) : AndroidViewModel(application)
                         periodModels = list.map { mapPeriodeToUi(it) }
                         selected = periodModels.firstOrNull()
                     }
+                }.onFailure { err ->
+                    errorMsg = err.localizedMessage
                 }
-            }
-
-            if (selected == null) {
-                selected = getMockDefaultPeriode()
-                periodModels = listOf(selected!!)
             }
 
             // Load detail (lomba & pemenang)
@@ -55,11 +53,9 @@ class HistoriViewModel(application: Application) : AndroidViewModel(application)
                     if (!detail.lomba.isNullOrEmpty()) {
                         lombas = detail.lomba.map { mapLombaToUi(it) }
                     }
+                }.onFailure { err ->
+                    if (errorMsg == null) errorMsg = err.localizedMessage
                 }
-            }
-
-            if (lombas.isEmpty()) {
-                lombas = getMockDefaultLombas()
             }
 
             mutableUiState.update { current ->
@@ -68,6 +64,7 @@ class HistoriViewModel(application: Application) : AndroidViewModel(application)
                     periodes = periodModels,
                     selectedPeriode = selected,
                     allLombas = lombas,
+                    errorMessage = errorMsg,
                 ).applyFilter()
             }
         }
@@ -80,22 +77,23 @@ class HistoriViewModel(application: Application) : AndroidViewModel(application)
         val token = authRepository.token
         viewModelScope.launch {
             var lombas = emptyList<HistoriLombaUiModel>()
+            var errorMsg: String? = null
             if (!token.isNullOrBlank()) {
                 val detailResult = repository.getDetailHistori(token, periode.idPeriode)
                 detailResult.onSuccess { detail ->
                     if (!detail.lomba.isNullOrEmpty()) {
                         lombas = detail.lomba.map { mapLombaToUi(it) }
                     }
+                }.onFailure { err ->
+                    errorMsg = err.localizedMessage
                 }
-            }
-            if (lombas.isEmpty()) {
-                lombas = getMockDefaultLombas()
             }
 
             mutableUiState.update { current ->
                 current.copy(
                     isLoading = false,
                     allLombas = lombas,
+                    errorMessage = errorMsg,
                 ).applyFilter()
             }
         }
@@ -127,7 +125,7 @@ class HistoriViewModel(application: Application) : AndroidViewModel(application)
             "14 – 17 Agustus $thn"
         }
         val theme = item.judul?.takeIf { it.isNotBlank() } ?: "“Merdeka Dirayakan, Kebersamaan Dikuatkan”"
-        val desc = item.deskripsi?.takeIf { it.isNotBlank() } ?: getMockDefaultPeriode().description
+        val desc = item.deskripsi?.takeIf { it.isNotBlank() } ?: "-"
 
         return HistoriPeriodeUiModel(
             idPeriode = item.idPeriode ?: 1L,
@@ -150,7 +148,7 @@ class HistoriViewModel(application: Application) : AndroidViewModel(application)
         val participantText = if (isBeregu) "$count Regu" else "$count Peserta"
         val loc = item.lokasi?.filter { it.isNotBlank() }?.joinToString(", ")?.ifBlank { "Balai Desa" } ?: "Balai Desa"
 
-        val winner = item.pemenang?.firstOrNull()?.namaPemenang?.takeIf { it.isNotBlank() } ?: "Adalah pokoknya"
+        val winner = item.pemenang?.firstOrNull()?.namaPemenang?.takeIf { it.isNotBlank() } ?: "-"
 
         return HistoriLombaUiModel(
             idLomba = item.idLomba ?: 0L,
@@ -163,7 +161,7 @@ class HistoriViewModel(application: Application) : AndroidViewModel(application)
     }
 
     private fun formatDate(rawDate: String?): String {
-        if (rawDate.isNullOrBlank()) return "16 Agustus 2025"
+        if (rawDate.isNullOrBlank()) return "-"
         try {
             val cleanDate = rawDate.trim().substringBefore('T').substringBefore(' ')
             val parts = cleanDate.split("-")
@@ -177,25 +175,6 @@ class HistoriViewModel(application: Application) : AndroidViewModel(application)
             }
         } catch (_: Exception) {}
         return rawDate
-    }
-
-    private fun getMockDefaultPeriode(): HistoriPeriodeUiModel {
-        return HistoriPeriodeUiModel(
-            idPeriode = 1L,
-            tahun = "2025",
-            edition = "80",
-            dateRange = "14 – 17 Agustus 2025",
-            themeTitle = "“Merdeka Dirayakan, Kebersamaan Dikuatkan”",
-            description = "Perayaan Hari Ulang Tahun ke-80 Kemerdekaan Republik Indonesia telah dilaksanakan selama empat hari dengan penuh semangat dan antusiasme dari seluruh warga. Berbagai rangkaian kegiatan turut memeriahkan perayaan, mulai dari berbagai perlombaan antarwarga hingga Malam Tirakatan yang dilaksanakan sebagai bentuk rasa syukur dan penghormatan terhadap perjuangan para pahlawan. Seluruh kegiatan berlangsung dengan meriah dan penuh kebersamaan, sekaligus menjadi kesempatan bagi warga untuk saling mengenal, mempererat silaturahmi, serta membangun semangat gotong royong di lingkungan bersama."
-        )
-    }
-
-    private fun getMockDefaultLombas(): List<HistoriLombaUiModel> {
-        return listOf(
-            HistoriLombaUiModel(1L, "Balap Karung", "Umum", "12 Peserta", "Halaman Balai Desa", "Adalah pokoknya"),
-            HistoriLombaUiModel(2L, "Menyanyi", "Anak-anak", "10 Peserta", "Aula Balai Desa", "Adalah pokoknya"),
-            HistoriLombaUiModel(3L, "Futsal Sarung", "Dewasa", "8 Regu", "Lapangan Utama", "Adalah pokoknya"),
-        )
     }
 }
 

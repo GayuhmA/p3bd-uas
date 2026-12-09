@@ -22,9 +22,9 @@ data class TransparansiUiModel(
 )
 
 data class TransferInfoUiModel(
-    val bankName: String = "Bank Central Asia (BCA)",
-    val accountHolder: String = "Panitia Semarak HUT RI ke-81",
-    val accountNumber: String = "88301928471",
+    val bankName: String = "",
+    val accountHolder: String = "",
+    val accountNumber: String = "",
 )
 
 data class IuranUiState(
@@ -34,7 +34,7 @@ data class IuranUiState(
     val searchQuery: String = "",
     val currentPage: Int = 1,
     val totalPages: Int = 1,
-    val lastUpdatedText: String = "Hari ini, 22:37 WIB",
+    val lastUpdatedText: String = "",
     val selectedTab: PaymentTab = PaymentTab.QRIS,
     val transferInfo: TransferInfoUiModel = TransferInfoUiModel(),
     val qrisImageUrl: String? = null,

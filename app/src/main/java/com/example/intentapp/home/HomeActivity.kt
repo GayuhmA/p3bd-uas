@@ -93,12 +93,19 @@ class HomeActivity : AppCompatActivity() {
         val announcement = state.announcement
         if (announcement != null) {
             announcementBadge.isVisible = true
+            announcementBadge.text = getString(R.string.home_latest)
             announcementTime.isVisible = true
             announcementTime.text = announcement.time
             announcementTitle.text = announcement.title
             announcementSummary.text = announcement.summary
             announcementDetail.isVisible = true
             announcementDetail.setOnClickListener { showAnnouncement(announcement) }
+        } else if (state.isLoading) {
+            announcementBadge.isVisible = false
+            announcementTime.isVisible = false
+            announcementTitle.text = ""
+            announcementSummary.text = ""
+            announcementDetail.isVisible = false
         } else {
             announcementBadge.isVisible = true
             announcementBadge.text = getString(R.string.home_latest)
@@ -129,7 +136,9 @@ class HomeActivity : AppCompatActivity() {
 
         matchesContainer.removeAllViews()
         if (state.matches.isEmpty()) {
-            ItemHomeEmptyMatchBinding.inflate(layoutInflater, matchesContainer, true)
+            if (!state.isLoading) {
+                ItemHomeEmptyMatchBinding.inflate(layoutInflater, matchesContainer, true)
+            }
         } else {
             state.matches.forEach { match ->
                 val card = ItemHomeMatchBinding.inflate(layoutInflater, matchesContainer, false)

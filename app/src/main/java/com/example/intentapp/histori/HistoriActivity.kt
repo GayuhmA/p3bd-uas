@@ -103,6 +103,8 @@ class HistoriActivity : AppCompatActivity() {
 
     private fun renderUi(state: HistoriUiState) = with(binding) {
         val selected = state.selectedPeriode
+        cardPeriodeDropdown.isVisible = selected != null
+        cardSummary.isVisible = selected != null
 
         if (selected != null) {
             // Dropdown label: "Kilas Balik Semarak 2025" with 2025 in red

@@ -65,13 +65,13 @@ class IuranViewModel(application: Application) : AndroidViewModel(application) {
             var curPage = 1
             var lastPage = 1
 
+            var errorMsg: String? = null
             transResult.onSuccess { pagination ->
                 curPage = pagination.currentPage
                 lastPage = pagination.lastPage.coerceAtLeast(1)
                 models = pagination.data.map { mapToUiModel(it) }
-            }.onFailure {
-                // If endpoint empty or fails, use graceful fallback models matching the mock
-                models = getMockTransparansiFallback(state.activeFilter, state.searchQuery)
+            }.onFailure { err ->
+                errorMsg = err.localizedMessage ?: "Gagal memuat data transparansi iuran"
             }
 
             var transferInfo = uiState.value.transferInfo
@@ -131,6 +131,7 @@ class IuranViewModel(application: Application) : AndroidViewModel(application) {
                     citizenName = if (current.citizenName.isBlank()) defaultName else current.citizenName,
                     nominalText = if (current.nominalText.isBlank()) defaultNominal else current.nominalText,
                     myPendingIuranId = myIuranId,
+                    errorMessage = errorMsg,
                 )
             }
         }
@@ -331,23 +332,6 @@ class IuranViewModel(application: Application) : AndroidViewModel(application) {
             null
         } finally {
             connection?.disconnect()
-        }
-    }
-
-    private fun getMockTransparansiFallback(filter: String, query: String): List<TransparansiUiModel> {
-        val list = listOf(
-            TransparansiUiModel(1, "Budi Santoso", "Rp. 150.000", TransparansiStatus.MENUNGGU_KONFIRMASI, "15 Agustus 2026, 21:20 WIB"),
-            TransparansiUiModel(2, "Hadi Setiawan", "Rp. 200.000", TransparansiStatus.LUNAS, "14 Agustus 2026, 21:20 WIB"),
-            TransparansiUiModel(3, "Dedi Kurniawan", "Rp. -", TransparansiStatus.BELUM_LUNAS, "-"),
-        )
-        return list.filter {
-            val matchFilter = when (filter) {
-                "Lunas" -> it.status == TransparansiStatus.LUNAS
-                "Belum Lunas" -> it.status == TransparansiStatus.BELUM_LUNAS
-                else -> true
-            }
-            val matchQuery = query.isBlank() || it.name.lowercase().contains(query.lowercase())
-            matchFilter && matchQuery
         }
     }
 

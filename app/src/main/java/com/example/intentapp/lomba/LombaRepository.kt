@@ -26,10 +26,14 @@ class LombaRepository(
         }
     }
 
-    suspend fun getJadwalList(token: String?, search: String? = null): Result<List<JadwalItem>> = withContext(Dispatchers.IO) {
+    suspend fun getJadwalList(
+        token: String?,
+        tanggal: String? = null,
+        search: String? = null,
+    ): Result<List<JadwalItem>> = withContext(Dispatchers.IO) {
         try {
             val bearer = token?.let { "Bearer $it" }
-            val response = api.getJadwalList(bearer = bearer, search = search)
+            val response = api.getJadwalList(bearer = bearer, tanggal = tanggal, search = search)
             if (response.success && response.data != null) {
                 Result.success(response.data)
             } else {

@@ -93,7 +93,7 @@ class LombaActivity : AppCompatActivity() {
         // Render Schedules
         scheduleContainer.removeAllViews()
         if (state.filteredSchedules.isEmpty()) {
-            emptyScheduleCard.isVisible = true
+            emptyScheduleCard.isVisible = !state.isLoading
             emptyScheduleTitle.text = when {
                 state.searchQuery.isNotBlank() -> getString(R.string.lomba_empty_schedule_title)
                 state.scheduleFilter == ScheduleFilter.UPCOMING -> getString(R.string.lomba_empty_schedule_upcoming_title)
@@ -128,7 +128,7 @@ class LombaActivity : AppCompatActivity() {
         // Render Registrations
         registrationContainer.removeAllViews()
         if (state.filteredRegistrations.isEmpty()) {
-            emptyRegistrationCard.isVisible = true
+            emptyRegistrationCard.isVisible = !state.isLoading
             emptyRegistrationTitle.text = if (state.searchQuery.isNotBlank()) {
                 getString(R.string.lomba_empty_registration_search_title)
             } else {
